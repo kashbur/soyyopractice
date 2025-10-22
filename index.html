@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spanish Translation Practice - Soy Yo</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #333;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 40px;
+        }
+
+        .progress {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            color: #495057;
+            border-left: 4px solid #007bff;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #28a745;
+        }
+
+        .english-text {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 1.1em;
+        }
+
+        #answerInput {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        #answerInput:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            font-weight: 500;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .feedback.hint {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .completion {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .completion h2 {
+            color: #28a745;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .completion p {
+            font-size: 1.2em;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .level-selection {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .level-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            padding: 30px;
+            border-radius: 15px;
+            min-width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+
+        .level-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .level-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .level-desc {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .level-count {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>🇪🇸 Spanish Translation Practice</h1>
+            <p>Soy Yo Project - Personal Introductions</p>
+        </header>
+
+        <div class="quiz-content">
+            <div id="levelSelection" class="level-selection">
+                <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">Choose Your Challenge Level</h2>
+                <div class="level-buttons">
+                    <button class="level-btn btn-primary" onclick="startLevel(1)">
+                        <div class="level-title">Level 1: Basic</div>
+                        <div class="level-desc">English → Spanish</div>
+                        <div class="level-count">11 questions</div>
+                    </button>
+                    <button class="level-btn btn-success" onclick="startLevel(2)">
+                        <div class="level-title">Level 2: Advanced</div>
+                        <div class="level-desc">English → Spanish</div>
+                        <div class="level-count">10 questions</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="questionText" class="progress hidden">Question 1 of 11</div>
+
+            <div id="quizSection" class="hidden">
+                <div class="question-card">
+                    <div id="englishText" class="english-text">Hello!</div>
+                    
+                    <div class="input-section">
+                        <label for="answerInput">Type your Spanish translation:</label>
+                        <div style="font-size: 0.9em; color: #6c757d; margin-bottom: 10px; font-style: italic;">
+                            📝 Note: Capitalization, punctuation, and accents count!
+                        </div>
+                        <input type="text" id="answerInput" placeholder="Enter your answer in Spanish..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="checkBtn" class="btn-primary" onclick="checkAnswer()">Check Answer</button>
+                    <button id="nextBtn" class="btn-success hidden" onclick="nextQuestion()">Next Question</button>
+                    <button id="retryButton" class="btn-warning hidden" onclick="retryQuestion()">Try Again</button>
+                    <button id="skipButton" class="btn-secondary hidden" onclick="skipQuestion()">Skip Question</button>
+                </div>
+
+                <div id="feedback" class="feedback hidden"></div>
+            </div>
+
+            <div id="completionSection" class="completion hidden">
+                <h2>🎉 ¡Felicidades!</h2>
+                <p id="completionMessage">You've completed all the translation practice questions!</p>
+                <p>Great work on your Spanish practice. Keep it up!</p>
+                <button class="btn-secondary" onclick="restartQuiz()">Choose Another Level</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const level1Data = [
+            { english: "Hello!", spanish: "¡Hola!" },
+            { english: "My name is Henry.", spanish: "Me llamo Henry." },
+            { english: "I am twelve years old.", spanish: "Tengo doce años." },
+            { english: "I am from the United States.", spanish: "Soy de Estados Unidos." },
+            { english: "I speak English and a little Spanish.", spanish: "Hablo inglés y un poco de español." },
+            { english: "I have two brothers and one sister.", spanish: "Tengo dos hermanos y una hermana." },
+            { english: "I have two dogs, Mikey and Foxy.", spanish: "Tengo dos perros, Mikey y Foxy." },
+            { english: "My email address is [your email].", spanish: "Mi correo electrónico es", flexible: true },
+            { english: "My phone number is [your phone number].", spanish: "Mi número de teléfono es", flexible: true },
+            { english: "Goodbye.", spanish: "Adiós." },
+            { english: "Nice to meet you!", spanish: "¡Mucho gusto!" }
+        ];
+
+        const level2Data = [
+            { english: "I live in Santa Monica with my family.", spanish: "Vivo en Santa Mónica con mi familia." },
+            { english: "I live with my mom, my dad, my older brother, my younger brother, and my younger sister.", spanish: "Vivo con mi mamá, mi papá, mi hermano mayor, mi hermano menor y mi hermana menor." },
+            { english: "I have an older brother named Rocco.", spanish: "Tengo un hermano mayor que se llama Rocco." },
+            { english: "I have a younger brother named Max.", spanish: "Tengo un hermano menor que se llama Max." },
+            { english: "I have a younger sister named Faye.", spanish: "Tengo una hermana menor que se llama Faye." },
+            { english: "I have two small dogs named Mikey and Foxy.", spanish: "Tengo dos perros pequeños que se llaman Mikey y Foxy." },
+            { english: "I am from the United States and I am a student.", spanish: "Soy de Estados Unidos y soy estudiante." },
+            { english: "I speak English and a little Spanish.", spanish: "Hablo inglés y un poco de español." },
+            { english: "My brother Rocco is funny and athletic.", spanish: "Mi hermano Rocco es gracioso y atlético." },
+            { english: "My family is nice, and we spend a lot of time together.", spanish: "Mi familia es simpática y pasamos mucho tiempo juntos." }
+        ];
+
+        let quizData = [];
+        let currentLevel = 1;
+
+        let currentQuestion = 0;
+        let hasAnsweredCorrectly = false;
+
+        function startLevel(level) {
+            currentLevel = level;
+            currentQuestion = 0;
+            hasAnsweredCorrectly = false;
+            
+            if (level === 1) {
+                quizData = level1Data;
+            } else {
+                quizData = level2Data;
+            }
+            
+            // Hide level selection and show quiz
+            document.getElementById('levelSelection').classList.add('hidden');
+            document.getElementById('questionText').classList.remove('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            
+            // Update UI for the selected level
+            updateQuestionDisplay();
+            
+            // Focus on input
+            document.getElementById('answerInput').focus();
+        }
+
+        function updateQuestionDisplay() {
+            document.getElementById('questionText').textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+            
+            // Both levels are English to Spanish now
+            document.getElementById('englishText').textContent = quizData[currentQuestion].english;
+            document.querySelector('label[for="answerInput"]').textContent = "Type your Spanish translation:";
+            
+            document.getElementById('answerInput').value = '';
+            document.getElementById('feedback').classList.add('hidden');
+            
+            // Reset buttons
+            document.getElementById('checkBtn').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            document.getElementById('retryButton').classList.add('hidden');
+            document.getElementById('skipButton').classList.add('hidden');
+        }
+
+        function removeAccents(str) {
+            return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function levenshteinDistance(a, b) {
+            const dp = Array(a.length + 1).fill(null).map(() => Array(b.length + 1).fill(null));
+            for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+            for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+            
+            for (let i = 1; i <= a.length; i++) {
+                for (let j = 1; j <= b.length; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(
+                        dp[i - 1][j] + 1,
+                        dp[i][j - 1] + 1,
+                        dp[i - 1][j - 1] + cost
+                    );
+                }
+            }
+            return dp[a.length][b.length];
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answerInput').value.trim();
+            const currentData = quizData[currentQuestion];
+            const correctAnswer = currentData.spanish; // Both levels use Spanish answers now
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (!userAnswer) {
+                showFeedback("Please enter your translation before checking!", "hint");
+                return;
+            }
+
+            // For flexible questions (email/phone) in Level 1 only
+            if (currentLevel === 1 && currentData.flexible) {
+                const userLower = userAnswer.toLowerCase();
+                const correctLower = correctAnswer.toLowerCase();
+                
+                if (userLower.startsWith(correctLower)) {
+                    showFeedback("🎉 Perfect! You can use any email or phone number.", "correct");
+                    hasAnsweredCorrectly = true;
+                    showNextButton();
+                    return;
+                } else {
+                    showFeedback(`📝 Start with: "${correctAnswer}" then add your own email/phone number.`, "hint");
+                    showRetrySkipButtons();
+                    return;
+                }
+            }
+
+            // Perfect match
+            if (userAnswer === correctAnswer) {
+                showFeedback("🎉 Perfect! Everything is correct.", "correct");
+                hasAnsweredCorrectly = true;
+                showNextButton();
+                return;
+            }
+
+            // Check for accent issues
+            if (removeAccents(userAnswer.toLowerCase()) === removeAccents(correctAnswer.toLowerCase())) {
+                showFeedback("⚠️ Almost perfect! Check your accents. Try: " + correctAnswer, "hint");
+                showRetrySkipButtons();
+                return;
+            }
+
+            // Check for capitalization issues
+            if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                showFeedback("🔤 Great job! Just check your capitalization. Try: " + correctAnswer, "hint");
+                showRetrySkipButtons();
+                return;
+            }
+
+            // Check for small spelling errors
+            const distance = levenshteinDistance(userAnswer.toLowerCase(), correctAnswer.toLowerCase());
+            if (distance <= 3 && userAnswer.length > 5) {
+                showFeedback("📝 You're close! Double-check your spelling. Try: " + correctAnswer, "hint");
+                showRetrySkipButtons();
+                return;
+            }
+
+            // Incorrect answer
+            showFeedback("❌ Not quite right. The correct answer is: " + correctAnswer, "incorrect");
+            showRetrySkipButtons();
+        }
+
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.classList.remove('hidden');
+        }
+
+        function showNextButton() {
+            document.getElementById('checkBtn').classList.add('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+            document.getElementById('retryButton').classList.add('hidden');
+        }
+
+        function showRetrySkipButtons() {
+            document.getElementById('checkBtn').classList.add('hidden');
+            document.getElementById('retryButton').classList.remove('hidden');
+            document.getElementById('skipButton').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function showRetryButton() {
+            document.getElementById('checkBtn').classList.add('hidden');
+            document.getElementById('retryButton').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function retryQuestion() {
+            document.getElementById('answerInput').value = '';
+            document.getElementById('answerInput').focus();
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('checkBtn').classList.remove('hidden');
+            document.getElementById('retryButton').classList.add('hidden');
+            document.getElementById('skipButton').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function skipQuestion() {
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= quizData.length) {
+                showCompletion();
+                return;
+            }
+
+            // Reset for next question
+            hasAnsweredCorrectly = false;
+            updateQuestionDisplay();
+            
+            // Focus on input
+            document.getElementById('answerInput').focus();
+        }
+
+        function showCompletion() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('completionSection').classList.remove('hidden');
+            
+            // Update completion message based on level
+            const completionMessage = document.getElementById('completionMessage');
+            if (currentLevel === 1) {
+                completionMessage.textContent = "You've completed Level 1: Basic English to Spanish translations!";
+            } else {
+                completionMessage.textContent = "You've completed Level 2: Advanced English to Spanish translations!";
+            }
+        }
+
+        function restartQuiz() {
+            // Show level selection again
+            document.getElementById('levelSelection').classList.remove('hidden');
+            document.getElementById('questionText').classList.add('hidden');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('completionSection').classList.add('hidden');
+            
+            // Reset variables
+            currentQuestion = 0;
+            hasAnsweredCorrectly = false;
+            quizData = [];
+        }
+
+        // Allow Enter key to check answer
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                if (!document.getElementById('checkBtn').classList.contains('hidden')) {
+                    checkAnswer();
+                } else if (!document.getElementById('nextBtn').classList.contains('hidden')) {
+                    nextQuestion();
+                } else if (!document.getElementById('retryButton').classList.contains('hidden')) {
+                    retryQuestion();
+                }
+            }
+        });
+
+        // Focus on input when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('answerInput').focus();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992c82fe900369e6',t:'MTc2MTE3Mjk4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
